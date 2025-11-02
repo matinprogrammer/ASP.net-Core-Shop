@@ -1,0 +1,55 @@
+﻿@model IEnumerable<DataLayer.ProductGroups>
+@using DataLayer;
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    <a class="btn btn-success" onclick="Create()" data-bs-toggle="modal" data-bs-target="#myModal">افزودن سرگروه جدید</a>
+</p>
+<div id="listGroup">
+    @Html.Action("ListGroups", "ProductGroups", new {area="admin"})
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="MyModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="MyModalLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="myModalBody">
+                ...
+            </div>
+        </div>
+    </div>
+</div>
+
+@section script{
+    <script>
+    function Create() {
+        $.get("@Url.Action("Create", "ProductGroups", new {area= "admin" })", function (result) {
+            $("#MyModalLabel").html("افزودن گروه جدید");
+            $("#myModalBody").html(result);
+
+        })
+        }
+        function success() {
+            var modalEl = document.getElementById('myModal');
+            var modal = bootstrap.Modal.getInstance(modalEl);
+
+            if (!modal) {
+                modal = new bootstrap.Modal(modalEl);
+            }
+
+            modal.hide();
+
+            document.body.classList.remove('modal-open');
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        }
+    </script>
+}

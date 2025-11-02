@@ -1,0 +1,28 @@
+﻿@model IEnumerable<DataLayer.ProductGroups>
+@using DataLayer;
+ 
+@using(RepositoryFactory RF = new RepositoryFactory())
+{
+<section class="border-radius category-side">
+    <header><h3> دسته بندی ها </h3></header>
+    <article>
+        <ul class="category-menu">
+            @foreach (var group in RF.ProductGroupRepository.GetMainGroups())
+            {
+                <li>
+                    <h2><a href="">@group.GroupTitle</a></h2>
+                    @if (RF.ProductGroupRepository.HasAnySubGroup(group))
+                    {
+                        <ul class="child-category-menu">
+                            @foreach (var subGroup in RF.ProductGroupRepository.GetSubGroups(group))
+                            {
+                                <li><h2><a href="">@subGroup.GroupTitle </a> <span>(0)</span></h2></li>
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        </ul>
+    </article>
+</section>
+} 

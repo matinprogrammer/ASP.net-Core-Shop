@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DataLayer/DataLayer.csproj" Id="bd0c36f5-34be-44aa-9625-9ff1b4df7518" />
+  <Project Path="Shop/Shop.csproj" Id="e751716f-f4fd-4722-aad4-93440c4384a9" />
+</Solution>
