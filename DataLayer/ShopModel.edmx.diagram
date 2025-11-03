@@ -10,6 +10,14 @@
         <AssociationConnector Association="Shop_DBModel.FK_Users_Roles" />
         <EntityTypeShape EntityType="Shop_DBModel.ProductGroups" Width="1.5" PointX="0.75" PointY="3.125" />
         <AssociationConnector Association="Shop_DBModel.FK_ProductGroups_ProductGroups" />
+        <EntityTypeShape EntityType="Shop_DBModel.ProductGaleries" Width="1.5" PointX="6.625" PointY="3.875" />
+        <EntityTypeShape EntityType="Shop_DBModel.Products" Width="1.5" PointX="3.5" PointY="4.125" />
+        <EntityTypeShape EntityType="Shop_DBModel.ProductSelectedGroups" Width="1.5" PointX="5.75" PointY="1.125" />
+        <EntityTypeShape EntityType="Shop_DBModel.ProductTags" Width="1.5" PointX="6.5" PointY="6" />
+        <AssociationConnector Association="Shop_DBModel.FK_ProductGaleries_Products" />
+        <AssociationConnector Association="Shop_DBModel.FK_ProductSelectedGroups_ProductGroups" />
+        <AssociationConnector Association="Shop_DBModel.FK_ProductSelectedGroups_Products" />
+        <AssociationConnector Association="Shop_DBModel.FK_ProductTags_Products" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

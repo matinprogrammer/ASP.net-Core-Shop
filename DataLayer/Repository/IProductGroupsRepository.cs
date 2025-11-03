@@ -15,5 +15,7 @@ namespace DataLayer
         ProductGroups GetById(int groupId);
         bool HasAnySubGroup(ProductGroups mainGroup);
         bool HasAnySubGroup(int groupId);
+        bool Delete(ProductGroups group);
+        bool Delete(int groupId);
     }
 }

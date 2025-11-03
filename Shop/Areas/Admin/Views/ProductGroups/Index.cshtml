@@ -31,25 +31,30 @@
 
 @section script{
     <script>
-    function Create() {
-        $.get("@Url.Action("Create", "ProductGroups", new {area= "admin" })", function (result) {
+    function Create(id) {
+        $.get("@Url.Action("Create", "ProductGroups", new {area= "admin" })" + "/" + id, function (result) {
             $("#MyModalLabel").html("افزودن گروه جدید");
             $("#myModalBody").html(result);
 
         })
+    }
+    function Edit(id) {
+        $.get("@Url.Action("Edit", "ProductGroups", new {area= "admin"})" + "/" + id, function (result) {
+            $("#MyModalLabel").html("افزودن گروه جدید");
+            $("#myModalBody").html(result);
+        })
+    }
+    function Delete(id) {
+        if (confirm("آیا از حذف مطمعن هستید؟")) {
+            $.get("@Url.Action("Delete", "ProductGroups", new {area= "admin"})" + "/" + id)
+            $(`#group_${id}`).hide("fade")
         }
-        function success() {
-            var modalEl = document.getElementById('myModal');
-            var modal = bootstrap.Modal.getInstance(modalEl);
-
-            if (!modal) {
-                modal = new bootstrap.Modal(modalEl);
-            }
-
-            modal.hide();
-
-            document.body.classList.remove('modal-open');
-            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-        }
+    }
+    function success() {
+        var modalEl = document.getElementById('myModal');
+        var modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+    }
     </script>
 }

@@ -5,6 +5,14 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="Shop_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ProductGaleries">
+          <Key>
+            <PropertyRef Name="GaleryId" />
+          </Key>
+          <Property Name="GaleryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductID" Type="int" Nullable="false" />
+          <Property Name="ImageName" Type="varbinary" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="ProductGroups">
           <Key>
             <PropertyRef Name="GroupId" />
@@ -12,6 +20,36 @@
           <Property Name="GroupId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="GroupTitle" Type="nvarchar" MaxLength="400" Nullable="false" />
           <Property Name="ParentId" Type="int" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Products">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="350" Nullable="false" />
+          <Property Name="ShortDiscription" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Text" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Price" Type="int" Nullable="false" />
+          <Property Name="CreateData" Type="datetime" Nullable="false" />
+          <Property Name="ImageName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ProductSelectedGroups">
+          <Key>
+            <PropertyRef Name="PGID" />
+          </Key>
+          <Property Name="PGID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="GroupId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ProductTags">
+          <Key>
+            <PropertyRef Name="TagId" />
+          </Key>
+          <Property Name="TagId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="Tag" Type="nvarchar" MaxLength="250" Nullable="false" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -35,6 +73,18 @@
           <Property Name="RegisterDate" Type="datetime" Nullable="false" />
           <Property Name="IsDeleted" Type="bit" Nullable="false" />
         </EntityType>
+        <Association Name="FK_ProductGaleries_Products">
+          <End Role="Products" Type="Self.Products" Multiplicity="1" />
+          <End Role="ProductGaleries" Type="Self.ProductGaleries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductGaleries">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ProductGroups_ProductGroups">
           <End Role="ProductGroups" Type="Self.ProductGroups" Multiplicity="0..1" />
           <End Role="ProductGroups1" Type="Self.ProductGroups" Multiplicity="*" />
@@ -44,6 +94,42 @@
             </Principal>
             <Dependent Role="ProductGroups1">
               <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductSelectedGroups_ProductGroups">
+          <End Role="ProductGroups" Type="Self.ProductGroups" Multiplicity="1" />
+          <End Role="ProductSelectedGroups" Type="Self.ProductSelectedGroups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductGroups">
+              <PropertyRef Name="GroupId" />
+            </Principal>
+            <Dependent Role="ProductSelectedGroups">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductSelectedGroups_Products">
+          <End Role="Products" Type="Self.Products" Multiplicity="1" />
+          <End Role="ProductSelectedGroups" Type="Self.ProductSelectedGroups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductSelectedGroups">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductTags_Products">
+          <End Role="Products" Type="Self.Products" Multiplicity="1" />
+          <End Role="ProductTags" Type="Self.ProductTags" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductTags">
+              <PropertyRef Name="ProductId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -60,12 +146,32 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="Shop_DBModelStoreContainer">
+          <EntitySet Name="ProductGaleries" EntityType="Self.ProductGaleries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductGroups" EntityType="Self.ProductGroups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductSelectedGroups" EntityType="Self.ProductSelectedGroups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductTags" EntityType="Self.ProductTags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ProductGaleries_Products" Association="Self.FK_ProductGaleries_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductGaleries" EntitySet="ProductGaleries" />
+          </AssociationSet>
           <AssociationSet Name="FK_ProductGroups_ProductGroups" Association="Self.FK_ProductGroups_ProductGroups">
             <End Role="ProductGroups" EntitySet="ProductGroups" />
             <End Role="ProductGroups1" EntitySet="ProductGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductSelectedGroups_ProductGroups" Association="Self.FK_ProductSelectedGroups_ProductGroups">
+            <End Role="ProductGroups" EntitySet="ProductGroups" />
+            <End Role="ProductSelectedGroups" EntitySet="ProductSelectedGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductSelectedGroups_Products" Association="Self.FK_ProductSelectedGroups_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductSelectedGroups" EntitySet="ProductSelectedGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductTags_Products" Association="Self.FK_ProductTags_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductTags" EntitySet="ProductTags" />
           </AssociationSet>
           <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
             <End Role="Roles" EntitySet="Roles" />
@@ -96,6 +202,26 @@
           <AssociationSet Name="FK_ProductGroups_ProductGroups" Association="Shop_DBModel.FK_ProductGroups_ProductGroups">
             <End Role="ProductGroups" EntitySet="ProductGroups" />
             <End Role="ProductGroups1" EntitySet="ProductGroups" />
+          </AssociationSet>
+          <EntitySet Name="ProductGaleries" EntityType="Shop_DBModel.ProductGaleries" />
+          <EntitySet Name="Products" EntityType="Shop_DBModel.Products" />
+          <EntitySet Name="ProductSelectedGroups" EntityType="Shop_DBModel.ProductSelectedGroups" />
+          <EntitySet Name="ProductTags" EntityType="Shop_DBModel.ProductTags" />
+          <AssociationSet Name="FK_ProductGaleries_Products" Association="Shop_DBModel.FK_ProductGaleries_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductGaleries" EntitySet="ProductGaleries" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductSelectedGroups_ProductGroups" Association="Shop_DBModel.FK_ProductSelectedGroups_ProductGroups">
+            <End Role="ProductGroups" EntitySet="ProductGroups" />
+            <End Role="ProductSelectedGroups" EntitySet="ProductSelectedGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductSelectedGroups_Products" Association="Shop_DBModel.FK_ProductSelectedGroups_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductSelectedGroups" EntitySet="ProductSelectedGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductTags_Products" Association="Shop_DBModel.FK_ProductTags_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductTags" EntitySet="ProductTags" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="Users">
@@ -134,6 +260,8 @@
           <Property Name="ParentId" Type="Int32" />
           <NavigationProperty Name="ProductGroups1" Relationship="Shop_DBModel.FK_ProductGroups_ProductGroups" FromRole="ProductGroups" ToRole="ProductGroups1" />
           <NavigationProperty Name="ProductGroups2" Relationship="Shop_DBModel.FK_ProductGroups_ProductGroups" FromRole="ProductGroups1" ToRole="ProductGroups" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ProductSelectedGroups" Relationship="Shop_DBModel.FK_ProductSelectedGroups_ProductGroups" FromRole="ProductGroups" ToRole="ProductSelectedGroups" />
         </EntityType>
         <Association Name="FK_ProductGroups_ProductGroups">
           <End Type="Shop_DBModel.ProductGroups" Role="ProductGroups" Multiplicity="0..1" />
@@ -144,6 +272,98 @@
             </Principal>
             <Dependent Role="ProductGroups1">
               <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ProductGaleries">
+          <Key>
+            <PropertyRef Name="GaleryId" />
+          </Key>
+          <Property Name="GaleryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ImageName" Type="Binary" Nullable="false" MaxLength="50" FixedLength="false" />
+          <NavigationProperty Name="Products" Relationship="Shop_DBModel.FK_ProductGaleries_Products" FromRole="ProductGaleries" ToRole="Products" />
+        </EntityType>
+        <EntityType Name="Products">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="350" FixedLength="false" Unicode="true" />
+          <Property Name="ShortDiscription" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Text" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Int32" Nullable="false" />
+          <Property Name="CreateData" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ImageName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ProductGaleries" Relationship="Shop_DBModel.FK_ProductGaleries_Products" FromRole="Products" ToRole="ProductGaleries" />
+          <NavigationProperty Name="ProductSelectedGroups" Relationship="Shop_DBModel.FK_ProductSelectedGroups_Products" FromRole="Products" ToRole="ProductSelectedGroups" />
+          <NavigationProperty Name="ProductTags" Relationship="Shop_DBModel.FK_ProductTags_Products" FromRole="Products" ToRole="ProductTags" />
+        </EntityType>
+        <EntityType Name="ProductSelectedGroups">
+          <Key>
+            <PropertyRef Name="PGID" />
+          </Key>
+          <Property Name="PGID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="GroupId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ProductGroups" Relationship="Shop_DBModel.FK_ProductSelectedGroups_ProductGroups" FromRole="ProductSelectedGroups" ToRole="ProductGroups" />
+          <NavigationProperty Name="Products" Relationship="Shop_DBModel.FK_ProductSelectedGroups_Products" FromRole="ProductSelectedGroups" ToRole="Products" />
+        </EntityType>
+        <EntityType Name="ProductTags">
+          <Key>
+            <PropertyRef Name="TagId" />
+          </Key>
+          <Property Name="TagId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="Tag" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products" Relationship="Shop_DBModel.FK_ProductTags_Products" FromRole="ProductTags" ToRole="Products" />
+        </EntityType>
+        <Association Name="FK_ProductGaleries_Products">
+          <End Type="Shop_DBModel.Products" Role="Products" Multiplicity="1" />
+          <End Type="Shop_DBModel.ProductGaleries" Role="ProductGaleries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductGaleries">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductSelectedGroups_ProductGroups">
+          <End Type="Shop_DBModel.ProductGroups" Role="ProductGroups" Multiplicity="1" />
+          <End Type="Shop_DBModel.ProductSelectedGroups" Role="ProductSelectedGroups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductGroups">
+              <PropertyRef Name="GroupId" />
+            </Principal>
+            <Dependent Role="ProductSelectedGroups">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductSelectedGroups_Products">
+          <End Type="Shop_DBModel.Products" Role="Products" Multiplicity="1" />
+          <End Type="Shop_DBModel.ProductSelectedGroups" Role="ProductSelectedGroups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductSelectedGroups">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductTags_Products">
+          <End Type="Shop_DBModel.Products" Role="Products" Multiplicity="1" />
+          <End Type="Shop_DBModel.ProductTags" Role="ProductTags" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="ProductTags">
+              <PropertyRef Name="ProductId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -180,9 +400,51 @@
           <EntitySetMapping Name="ProductGroups">
             <EntityTypeMapping TypeName="Shop_DBModel.ProductGroups">
               <MappingFragment StoreEntitySet="ProductGroups">
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
                 <ScalarProperty Name="ParentId" ColumnName="ParentId" />
                 <ScalarProperty Name="GroupTitle" ColumnName="GroupTitle" />
                 <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductGaleries">
+            <EntityTypeMapping TypeName="Shop_DBModel.ProductGaleries">
+              <MappingFragment StoreEntitySet="ProductGaleries">
+                <ScalarProperty Name="ImageName" ColumnName="ImageName" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="GaleryId" ColumnName="GaleryId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="Shop_DBModel.Products">
+              <MappingFragment StoreEntitySet="Products">
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="ImageName" ColumnName="ImageName" />
+                <ScalarProperty Name="CreateData" ColumnName="CreateData" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Text" ColumnName="Text" />
+                <ScalarProperty Name="ShortDiscription" ColumnName="ShortDiscription" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductSelectedGroups">
+            <EntityTypeMapping TypeName="Shop_DBModel.ProductSelectedGroups">
+              <MappingFragment StoreEntitySet="ProductSelectedGroups">
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="PGID" ColumnName="PGID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductTags">
+            <EntityTypeMapping TypeName="Shop_DBModel.ProductTags">
+              <MappingFragment StoreEntitySet="ProductTags">
+                <ScalarProperty Name="Tag" ColumnName="Tag" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="TagId" ColumnName="TagId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

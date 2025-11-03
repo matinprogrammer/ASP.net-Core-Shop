@@ -1,0 +1,150 @@
+﻿@model DataLayer.Products
+@{
+    ViewBag.Title = "افزودن محصول جدید";
+}
+
+<h2>افزودن محصول جدید</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="row">
+
+        <div class="col-md-8">
+            <div class="form-horizontal">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ShortDiscription, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ShortDiscription, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.ShortDiscription, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Text, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Text, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Text, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Price, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="ثبت" class="btn btn-primary" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="accordion mb-3" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            تصویر محصول
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <img src="~/Images/ProductImages/NoPhoto.jpg" alt="No Image Selected" id="imgPreviewProduct" class="img-thumbnail  mb-3" />
+                            <div class="form-group">
+                                <input type="file" name="ImageProduct" class="form-control" id="inputPreviewProduct" />
+                                @Html.ValidationMessageFor(model => model.ImageName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            انتخاب گروه
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            @{
+                                List<DataLayer.ProductGroups> groups = ViewBag.Groups;
+
+                                <ul>
+                                    @foreach (var group in groups.Where(g => g.ParentId == null))
+                                    {
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="selectedGroups" value="@group.GroupId" /><span>@group.GroupTitle</span>
+                                            </label>
+                                            @if (groups.Any(g => g.ParentId == group.GroupId))
+                                            {
+                                                <ul>
+                                                    @foreach (var subGroup in groups.Where(g => g.ParentId == group.GroupId))
+                                                    {
+                                                        <li>
+                                                            <label>
+                                                                <input type="checkbox" class="selectedGroups" value="@subGroup.GroupId" /><span>@subGroup.GroupTitle</span>
+                                                            </label>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            }
+
+                                        </li>
+                                    }
+                                </ul>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+@section script{
+    <script src="~/Content/ckeditor/ckeditor.js"></script>
+    <script src="~/Content/ckeditor/adapters/jquery.js"></script>
+
+    <script>
+        $(function () {
+            $('#Text').ckeditor();
+        });
+
+        function readURL(input, previewImg) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $(previewImg).attr("src", e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        $("#inputPreviewProduct").change(function () {
+            readURL(this, $("#imgPreviewProduct"))
+        })
+    </script>
+}
+
+<div>
+    @Html.ActionLink("بازگشت به لیست", "Index")
+</div>

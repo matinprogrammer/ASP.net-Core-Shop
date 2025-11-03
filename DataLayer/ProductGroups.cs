@@ -20,14 +20,18 @@ namespace DataLayer
         public ProductGroups()
         {
             this.ProductGroups1 = new HashSet<ProductGroups>();
+            this.ProductSelectedGroups = new HashSet<ProductSelectedGroups>();
         }
     
         public int GroupId { get; set; }
         public string GroupTitle { get; set; }
         public Nullable<int> ParentId { get; set; }
+        public bool IsDeleted { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ProductGroups> ProductGroups1 { get; set; }
         public virtual ProductGroups ProductGroups2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ProductSelectedGroups> ProductSelectedGroups { get; set; }
     }
 }

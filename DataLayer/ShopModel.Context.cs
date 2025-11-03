@@ -28,5 +28,9 @@ namespace DataLayer
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Users> Users { get; set; }
         public virtual DbSet<ProductGroups> ProductGroups { get; set; }
+        public virtual DbSet<ProductGaleries> ProductGaleries { get; set; }
+        public virtual DbSet<Products> Products { get; set; }
+        public virtual DbSet<ProductSelectedGroups> ProductSelectedGroups { get; set; }
+        public virtual DbSet<ProductTags> ProductTags { get; set; }
     }
 }

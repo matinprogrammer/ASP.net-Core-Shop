@@ -41,9 +41,9 @@ namespace Shop.Areas.Admin.Controllers
         }
 
         // GET: Admin/ProductGroups/Create
-        public ActionResult Create()
+        public ActionResult Create(int? id)
         {
-            return PartialView();
+            return PartialView(new ProductGroups() { ParentId = id });
         }
 
         // POST: Admin/ProductGroups/Create
@@ -76,8 +76,7 @@ namespace Shop.Areas.Admin.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.ParentId = new SelectList(db.ProductGroups, "GroupId", "GroupTitle", productGroups.ParentId);
-            return View(productGroups);
+            return PartialView(productGroups);
         }
 
         // POST: Admin/ProductGroups/Edit/5
@@ -91,36 +90,16 @@ namespace Shop.Areas.Admin.Controllers
             {
                 db.Entry(productGroups).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("ListGroups");
             }
             ViewBag.ParentId = new SelectList(db.ProductGroups, "GroupId", "GroupTitle", productGroups.ParentId);
             return View(productGroups);
         }
 
-        // GET: Admin/ProductGroups/Delete/5
-        public ActionResult Delete(int? id)
+        public void Delete(int id)
         {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-            ProductGroups productGroups = db.ProductGroups.Find(id);
-            if (productGroups == null)
-            {
-                return HttpNotFound();
-            }
-            return View(productGroups);
-        }
-
-        // POST: Admin/ProductGroups/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
-        {
-            ProductGroups productGroups = db.ProductGroups.Find(id);
-            db.ProductGroups.Remove(productGroups);
-            db.SaveChanges();
-            return RedirectToAction("Index");
+            repositoryFactory.ProductGroupRepository.Delete(id);
+            repositoryFactory.Save();
         }
 
         protected override void Dispose(bool disposing)

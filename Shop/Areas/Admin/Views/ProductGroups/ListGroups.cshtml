@@ -14,7 +14,7 @@
 
     @foreach (var group in Model)
     {
-        <tr>
+        <tr id="group_@(group.GroupId)">
             <td>
                 @Html.DisplayFor(modelItem => group.GroupTitle)
             </td>
@@ -26,12 +26,12 @@
                         <ul>
                             @foreach (var subGroup in RF.ProductGroupRepository.GetSubGroups(group))
                             {
-                                <li>
+                                <li id="group_@(subGroup.GroupId)">
                                     @subGroup.GroupTitle
-                                    <a class="btn btn-warning btn-sm">
+                                    <a class="text-warning btn-sm" onclick="Edit(@subGroup.GroupId)"  data-bs-toggle="modal" data-bs-target="#myModal" style="cursor:pointer">
                                         <i class="fa fa-edit"></i>
                                     </a>
-                                    <a class="btn btn-danger btn-sm">
+                                    <a class="text-danger btn-sm" onclick="Delete(@subGroup.GroupId)" style="cursor:pointer">
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </li>
@@ -43,13 +43,13 @@
             </td>
 
             <td>
-                <a class="btn btn-primary btn-sm">
+                <a class="btn btn-primary btn-sm" onclick="Create(@group.GroupId)" data-bs-toggle="modal" data-bs-target="#myModal">
                     <i class="fa fa-plus"></i>
                 </a>
-                <a class="btn btn-warning btn-sm">
+                <a class="btn btn-warning btn-sm" onclick="Edit(@group.GroupId)"  data-bs-toggle="modal" data-bs-target="#myModal">
                     <i class="fa fa-edit"></i>
                 </a>
-                <a class="btn btn-danger btn-sm">
+                <a class="btn btn-danger btn-sm" onclick="Delete(@group.GroupId)">
                     <i class="fa fa-trash"></i>
                 </a>
             </td>
